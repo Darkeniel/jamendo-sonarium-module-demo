@@ -1,0 +1,31 @@
+schema = 1
+id = "com.darkeniel.jamendo"
+name = "Jamendo"
+author = "Darkeniel"
+version = "0.6.2"
+entry = "module.wasm"
+capabilities = ["search", "browse", "metadata", "library", "favorites", "stream", "lyrics", "recommendations"]
+permissions = ["network", "storage.kv", "storage.cache"]
+api_domains = ["api.jamendo.com", "usercontent.jamendo.com"]
+media_domains = ["prod-1.storage.jamendo.com"]
+qualities = ["MP3 96 kbps", "MP3 VBR", "OGG Vorbis", "FLAC"]
+
+[api]
+min = "1.2"
+
+[auth]
+method = "none"
+
+[[settings]]
+key = "quality"
+type = "choice"
+options = ["MP3 96 kbps", "MP3 VBR", "OGG Vorbis", "FLAC"]
+default = "FLAC"
+label = { en = "Preferred quality", es = "Calidad preferida" }
+
+[attribution]
+logo = "assets/jamendo-logo.png"
+text = { en = "Content provided by Jamendo", es = "Contenido proporcionado por Jamendo" }
+
+[strings]
+description = { en = "Search, browse and stream free independent music from Jamendo (Creative Commons).", es = "Busca, explora y reproduce música independiente libre de Jamendo (Creative Commons)." }
