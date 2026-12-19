@@ -40,8 +40,13 @@ impl Module for Jamendo {
         metadata::run(&items)
     }
 
-    fn favorites_list(&mut self, cursor: Option<Cursor>) -> Result<Page<RemoteItem>, ModuleError> {
-        favorites::list(cursor.as_ref())
+    fn list(
+        &mut self,
+        kind: ListKind,
+        cursor: Option<Cursor>,
+        page_size: u32,
+    ) -> Result<Page<RemoteItem>, ModuleError> {
+        favorites::list(kind, cursor.as_ref(), page_size)
     }
 
     fn favorite_set(
