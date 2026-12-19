@@ -71,6 +71,7 @@ fn shelf(key: &str, en: &str, es: &str, items: Vec<RemoteCollection>) -> Recomme
         key: key.to_owned(),
         title: Localized::new(en).with("es", es),
         items,
+        albums: Vec::new(),
     }
 }
 

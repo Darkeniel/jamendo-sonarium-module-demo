@@ -2,16 +2,17 @@ schema = 1
 id = "com.darkeniel.jamendo"
 name = "Jamendo"
 author = "Darkeniel"
-version = "0.6.2"
+version = "0.7.0"
 entry = "module.wasm"
-capabilities = ["search", "browse", "metadata", "library", "favorites", "stream", "lyrics", "recommendations"]
+source = "streaming"
+capabilities = ["search", "browse", "metadata", "save_to_sonarium", "favorites", "albums", "artists", "tracks", "stream", "lyrics", "recommendations"]
 permissions = ["network", "storage.kv", "storage.cache"]
 api_domains = ["api.jamendo.com", "usercontent.jamendo.com"]
 media_domains = ["prod-1.storage.jamendo.com"]
 qualities = ["MP3 96 kbps", "MP3 VBR", "OGG Vorbis", "FLAC"]
 
 [api]
-min = "1.2"
+min = "2.0"
 
 [auth]
 method = "none"

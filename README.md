@@ -16,16 +16,16 @@ A [Sonarium Player](https://sonariumplayer.com/) module to search, browse and st
 | Field | Value |
 |-------|-------|
 | ID | `com.darkeniel.jamendo` |
-| Version | 0.6.2 |
+| Version | 0.7.0 |
 | Author | Darkeniel |
-| Minimum SDK API | 1.2 |
+| Minimum SDK API | 2.0 |
 | Permissions | `network`, `storage.kv`, `storage.cache` |
 | API domains | `api.jamendo.com`, `usercontent.jamendo.com` |
 | Media domains | `prod-1.storage.jamendo.com` |
 
 ## Building
 
-Requirements: Rust (2024 edition), the `wasm32-unknown-unknown` target, and the local Sonarium Player module SDK (`../.sonarium-sdk/v1/module-sdk`, installed by `install_module_sdk`).
+Requirements: Rust (2024 edition), the `wasm32-unknown-unknown` target, and the local Sonarium Player module SDK (`../.sonarium-sdk/v2/module-sdk`, installed by `install_module_sdk`).
 
 ```bash
 rustup target add wasm32-unknown-unknown

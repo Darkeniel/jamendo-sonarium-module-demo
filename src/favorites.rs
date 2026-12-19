@@ -10,8 +10,8 @@ use module_sdk::{clock, kv};
 use crate::metadata;
 
 const PREFIX: &str = "fav:";
-/// Favoritos por página de `favorites_list` (máximo del host).
-const PAGE_SIZE: usize = 50;
+/// Máximo de favoritos por página que admite el host en `list`.
+const MAX_PAGE_SIZE: u32 = 50;
 
 fn parse_kind(text: &str) -> Option<ItemKind> {
     [ItemKind::Track, ItemKind::Album, ItemKind::Artist]
@@ -37,11 +37,11 @@ pub fn set(kind: ItemKind, remote_id: &str, favorite: bool) -> Result<(), Module
     }
 }
 
-/// Favoritos guardados, del más reciente al más antiguo.
-fn stored() -> Result<Vec<ItemKey>, ModuleError> {
+/// Favoritos guardados de un tipo, del más reciente al más antiguo.
+fn stored(kind: ItemKind) -> Result<Vec<ItemKey>, ModuleError> {
     let mut entries = Vec::new();
     for key in kv::list()? {
-        let Some(item_key) = parse_key(&key) else {
+        let Some(item_key) = parse_key(&key).filter(|k| k.kind == kind) else {
             continue;
         };
         let marked_at = match kv::get(key)? {
@@ -63,10 +63,16 @@ fn offset_of(cursor: Option<&Cursor>) -> Result<usize, ModuleError> {
     }
 }
 
-pub fn list(cursor: Option<&Cursor>) -> Result<Page<RemoteItem>, ModuleError> {
-    let keys = stored()?;
+/// Una página de los favoritos de `kind` (API 2.0: el host pide cada lista por separado).
+pub fn list(
+    kind: ListKind,
+    cursor: Option<&Cursor>,
+    page_size: u32,
+) -> Result<Page<RemoteItem>, ModuleError> {
+    let keys = stored(kind.item_kind())?;
+    let page_size = page_size.clamp(1, MAX_PAGE_SIZE) as usize;
     let start = offset_of(cursor)?.min(keys.len());
-    let end = (start + PAGE_SIZE).min(keys.len());
+    let end = (start + page_size).min(keys.len());
     let page_keys = &keys[start..end];
 
     // Sólo se conservan los elementos guardados, en el orden en que se marcaron.

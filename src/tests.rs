@@ -169,7 +169,11 @@ fn manifest_is_valid_and_matches_cargo_version() {
     assert_eq!(manifest.validate(), Ok(()));
     assert!(is_compatible(manifest.api, HOST_API));
     assert_eq!(manifest.version.to_string(), env!("CARGO_PKG_VERSION"));
-    let quality = manifest.settings.iter().find(|s| s.key == "quality").expect("quality setting");
+    let quality = manifest
+        .settings
+        .iter()
+        .find(|s| s.key == "quality")
+        .expect("quality setting");
     assert!(format!("{quality:?}").contains("FLAC"));
 }
 
@@ -325,34 +329,40 @@ mod favorites_store {
         call(msg).unwrap();
     }
 
-    fn list() -> Page<RemoteItem> {
-        let ReplyPayload::FavoritesList(page) =
-            call(HostToModule::FavoritesList { cursor: None }).unwrap()
-        else {
+    fn list(kind: ListKind) -> Page<RemoteItem> {
+        let msg = HostToModule::List {
+            kind,
+            cursor: None,
+            page_size: 50,
+        };
+        let ReplyPayload::List(page) = call(msg).unwrap() else {
             panic!("unexpected reply")
         };
         page
     }
 
+    fn ids(page: &Page<RemoteItem>) -> Vec<&str> {
+        page.items
+            .iter()
+            .map(|i| i.key.remote_id.as_str())
+            .collect()
+    }
+
     #[test]
-    fn favorites_are_stored_locally_newest_first() {
+    fn favorites_are_stored_locally_and_listed_per_kind() {
         let _g = install_host();
         set(ItemKind::Track, "1848357", true);
         set(ItemKind::Artist, "376782", true);
         set(ItemKind::Track, "1880336", true);
         set(ItemKind::Track, "1880336", false);
 
-        let page = list();
-        let keys: Vec<_> = page
-            .items
-            .iter()
-            .map(|i| (i.key.kind, i.key.remote_id.as_str()))
-            .collect();
-        assert_eq!(
-            keys,
-            [(ItemKind::Artist, "376782"), (ItemKind::Track, "1848357")]
-        );
-        assert!(page.next.is_none());
+        let tracks = list(ListKind::Track);
+        assert_eq!(ids(&tracks), ["1848357"]);
+        assert!(tracks.items.iter().all(|i| i.key.kind == ItemKind::Track));
+        assert!(tracks.next.is_none());
+
+        assert_eq!(ids(&list(ListKind::Artist)), ["376782"]);
+        assert!(list(ListKind::Album).items.is_empty());
     }
 }
 
