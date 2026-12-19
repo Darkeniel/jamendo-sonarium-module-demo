@@ -1,0 +1,43 @@
+# --- Sonarium Player ---
+# Build output
+/target/
+
+# Module packages
+*.spmb
+
+# Local credentials and values
+.env
+.env.*
+
+# Sonarium Player SDK (local copy, never committed)
+.sonarium-player-sdk/
+*sonarium-player-sdk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+.TemporaryItems
+.DocumentRevisions-V100
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+Icon?
+
+# Windows
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+.directory
+
+# Editors
+.idea/
+*.swp
+# --- end Sonarium Player ---
